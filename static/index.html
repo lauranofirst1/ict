@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>물증</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">표준 기반 양식장 사고기록</p>
+        <h1>물증</h1>
+      </div>
+      <button id="syncButton" class="icon-button" aria-label="오프라인 큐 동기화">↻</button>
+    </header>
+
+    <main>
+      <section class="status-band" aria-label="양식장 현재 상태">
+        <div>
+          <span>사고 단위</span>
+          <strong id="incidentText">대기 중</strong>
+        </div>
+        <div>
+          <span>오프라인 큐</span>
+          <strong id="queueText">0건</strong>
+        </div>
+      </section>
+
+      <section class="control-strip">
+        <button id="alertButton" class="primary-button">고수온 CAP 경보 수신</button>
+        <button id="reportButton" class="secondary-button" disabled>증빙 리포트 생성</button>
+      </section>
+
+      <section id="notification" class="notification hidden" aria-live="polite">
+        <div>
+          <p class="eyebrow">잠금화면 알림</p>
+          <h2 id="alertHeadline"></h2>
+          <p id="alertDescription"></p>
+          <dl class="compact-list">
+            <dt>eventCode</dt><dd>TTAK.KO-10.1569.ValueState=high</dd>
+            <dt>incidents</dt><dd id="alertIncident"></dd>
+          </dl>
+        </div>
+        <button id="oxygenButton" class="danger-button">산소 투입</button>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>수조 상태</h2>
+          <span>TTAK.KO-10.1569 표5-2</span>
+        </div>
+        <div id="tankGrid" class="tank-grid"></div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>사고 타임라인</h2>
+          <span>CAP → 제어 실행 → 제어 결과</span>
+        </div>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>CAP 원문</h2>
+          <span>TTAK.OT-06.0055/R4</span>
+        </div>
+        <pre id="capXml" class="code-block">경보를 수신하면 CAP XML이 표시됩니다.</pre>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
